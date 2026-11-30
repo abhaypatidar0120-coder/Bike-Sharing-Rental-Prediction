@@ -314,11 +314,24 @@ elif page == "Prediction":
 
         st.success("Prediction Generated Successfully!")
 
-        st.metric(
-            "Predicted Bike Rentals",
-            f"{max(0, round(prediction))} Bikes"
-        )
-
+        st.markdown(
+    f"""
+    <div style="
+        background-color: white;
+        padding: 18px;
+        border-radius: 12px;
+        box-shadow: 0px 2px 8px rgba(0,0,0,0.08);
+    ">
+        <p style="color: #333333; font-size: 16px;">
+            Predicted Bike Rentals
+        </p>
+        <h1 style="color: black; margin: 0;">
+            {max(0, round(prediction))} Bikes
+        </h1>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
         st.info(
             f"Selected Date: {date.strftime('%d %B %Y')} | "
             f"Time: {hour}:00 | "
