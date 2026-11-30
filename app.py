@@ -373,7 +373,7 @@ elif page == "Model Comparison":
         use_container_width=True,
         hide_index=True
     )
-        st.divider()
+    st.divider()
 
     # MAE Comparison
     st.subheader("📉 MAE Comparison")
