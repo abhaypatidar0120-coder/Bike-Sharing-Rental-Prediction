@@ -71,7 +71,7 @@ st.sidebar.write("Rental Analytics System")
 
 page = st.sidebar.radio(
     "Navigation",
-    ["Dashboard", "Prediction", "About Project"]
+    ["Dashboard", "Prediction", "Model Comparison", "About Project"]
 )
 
 # ==========================================
@@ -341,7 +341,88 @@ elif page == "Prediction":
             f"Time: {hour}:00 | "
             f"Period: {time_period}"
         )
+# ==========================================
+# MODEL COMPARISON SECTION
+# ==========================================
 
+elif page == "Model Comparison":
+
+    st.title("📊 Model Performance Comparison")
+
+    st.write(
+        "Compare the performance of different Machine Learning models."
+    )
+
+    model_data = pd.DataFrame({
+        "Model": [
+            "Linear Regression",
+            "Decision Tree",
+            "Random Forest",
+            "Gradient Boosting",
+            "Tuned Random Forest"
+        ],
+        "MAE": [117.33, 58.19, 49.04, 70.41, 47.99],
+        "RMSE": [159.80, 91.73, 74.21, 104.51, 73.22],
+        "R² Score": [0.4747, 0.8269, 0.8867, 0.7753, 0.8897]
+    })
+
+    st.subheader("Model Performance Table")
+
+    st.dataframe(
+        model_data,
+        use_container_width=True,
+        hide_index=True
+    )
+        st.divider()
+
+    # MAE Comparison
+    st.subheader("📉 MAE Comparison")
+    st.caption("Lower MAE indicates better performance.")
+
+    mae_data = model_data.set_index("Model")[["MAE"]]
+    st.bar_chart(mae_data)
+
+    st.divider()
+
+    # RMSE Comparison
+    st.subheader("📉 RMSE Comparison")
+    st.caption("Lower RMSE indicates better performance.")
+
+    rmse_data = model_data.set_index("Model")[["RMSE"]]
+    st.bar_chart(rmse_data)
+
+    st.divider()
+
+    # R2 Score Comparison
+    st.subheader("📈 R² Score Comparison")
+    st.caption("Higher R² Score indicates better performance.")
+
+    r2_data = model_data.set_index("Model")[["R² Score"]]
+    st.bar_chart(r2_data)
+    st.divider()
+
+    # Best Model Selection
+    st.subheader("🏆 Best Performing Model")
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric("MAE", "47.99")
+    col2.metric("RMSE", "73.22")
+    col3.metric("R² Score", "88.97%")
+
+    st.success(
+        "Tuned Random Forest is the best-performing model."
+    )
+
+    st.subheader("Why Tuned Random Forest?")
+
+    st.write("""
+    - It has the lowest MAE (47.99) among all tested models.
+    - It has the lowest RMSE (73.22).
+    - It has the highest R² Score (88.97%).
+    - Hyperparameter tuning improved its performance.
+    - It provides the best overall prediction performance among the tested models.
+    """)
 # ==========================================
 # ABOUT PROJECT SECTION
 # ==========================================
@@ -358,44 +439,6 @@ elif page == "About Project":
     weather-related information to estimate rental demand.
     """)
 
-    st.subheader("🤖 Machine Learning Models")
-
-    model_data = pd.DataFrame({
-        "Model": [
-            "Linear Regression",
-            "Decision Tree",
-            "Random Forest",
-            "Gradient Boosting",
-            "Tuned Random Forest"
-        ],
-        "MAE": [
-            117.33, 58.19, 49.04, 70.41, 47.99
-        ],
-        "RMSE": [
-            159.80, 91.73, 74.21, 104.51, 73.22
-        ],
-        "R² Score": [
-            0.4747, 0.8269, 0.8867, 0.7753, 0.8897
-        ]
-    })
-
-    st.dataframe(
-        model_data,
-        use_container_width=True,
-        hide_index=True
-    )
-
-    st.subheader("🏆 Best Performing Model")
-
-    col1, col2, col3 = st.columns(3)
-
-    col1.metric("MAE", "47.99")
-    col2.metric("RMSE", "73.22")
-    col3.metric("R² Score", "88.97%")
-
-    st.success(
-        "Tuned Random Forest is our best-performing model."
-    )
 
     st.subheader("📌 Technologies Used")
 
