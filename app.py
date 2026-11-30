@@ -21,59 +21,25 @@ st.set_page_config(
 # CUSTOM CSS
 # ==========================================
 
-# ==========================================
-# PROFESSIONAL CUSTOM CSS
-# ==========================================
 
 st.markdown("""
 <style>
-
-/* Main background */
-.stApp {
-    background-color: #F0F4F8;
+.main {
+    background-color: #f5f7fb;
 }
-
-/* Main headings */
-h1, h2, h3 {
-    color: #12304A !important;
-    font-weight: 700 !important;
+.block-container {
+    padding-top: 2rem;
 }
-
-/* Normal text */
-p, label, span {
-    color: #243B53;
-}
-
-/* Metric cards */
 div[data-testid="stMetric"] {
-    background-color: #FFFFFF;
-    padding: 22px;
+    background-color: white;
+    padding: 18px;
     border-radius: 12px;
-    border: 1px solid #CBD5E1;
-    box-shadow: 0px 3px 10px rgba(0,0,0,0.10);
+    box-shadow: 0px 2px 8px rgba(0,0,0,0.08);
 }
-
-/* Metric values */
-div[data-testid="stMetricValue"] {
-    color: #087E8B !important;
-    font-weight: bold;
-}
-
-/* Sidebar */
-section[data-testid="stSidebar"] {
-    background-color: #DCE6F1;
-}
-
-/* Buttons */
-.stButton button {
-    background-color: #087E8B;
-    color: white !important;
-    border-radius: 8px;
-    font-weight: bold;
-}
-
 </style>
 """, unsafe_allow_html=True)
+
+
 # ==========================================
 # LOAD DATA AND MODEL
 # ==========================================
