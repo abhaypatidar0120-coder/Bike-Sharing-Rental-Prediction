@@ -36,6 +36,10 @@ div[data-testid="stMetric"] {
     border-radius: 12px;
     box-shadow: 0px 2px 8px rgba(0,0,0,0.08);
 }
+div[data-testid="stMetric"] [data-testid="stMetricValue"],
+div[data-testid="stMetric"] [data-testid="stMetricLabel"] {
+    color: black !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
